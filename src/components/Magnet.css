@@ -1,0 +1,54 @@
+.magnet {
+  --magnet-ring-width: 2.5px;
+  --magnet-unplaced-scale: 0.6;
+
+  position: relative;
+  display: inline-block;
+  flex: none;
+  box-sizing: border-box;
+  border: var(--magnet-ring-width) solid var(--app-green);
+  border-radius: 50%;
+}
+
+.magnet::after {
+  position: absolute;
+  inset: calc(-1 * var(--magnet-ring-width));
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--app-green-highlight) 0%, var(--app-green) 55%, var(--app-green-deep) 100%);
+  box-shadow: var(--app-shadow-magnet);
+  content: '';
+  opacity: 0;
+  scale: var(--magnet-unplaced-scale);
+  transition:
+    opacity var(--app-state-duration) var(--app-ease-drawer),
+    scale var(--app-state-duration) var(--app-ease-drawer);
+}
+
+.magnet[data-placed='true']::after {
+  opacity: 1;
+  scale: 1;
+}
+
+.magnet-small {
+  --magnet-ring-width: 1.5px;
+
+  width: 10px;
+  height: 10px;
+}
+
+.magnet-medium {
+  width: 18px;
+  height: 18px;
+}
+
+.magnet-large {
+  width: 24px;
+  height: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .magnet::after {
+    scale: 1;
+    transition: opacity var(--app-state-duration) var(--app-ease-drawer);
+  }
+}
