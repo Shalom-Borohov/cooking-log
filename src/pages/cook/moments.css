@@ -1,0 +1,129 @@
+.cook-moment {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px;
+}
+
+.cook-moment-label {
+  margin: 0;
+  color: var(--app-ink-soft);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 18px;
+}
+
+.cook-method-field,
+.cook-next-time-field {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--app-ink);
+  font: inherit;
+  font-size: 1rem;
+  resize: none;
+  field-sizing: content;
+}
+
+.cook-method-field::placeholder,
+.cook-next-time-field::placeholder {
+  color: var(--app-ink-soft);
+  opacity: 1;
+}
+
+.cook-method-field {
+  display: block;
+  width: 100%;
+  min-height: 72px;
+  margin-block-start: 4px;
+  line-height: 1.45;
+}
+
+.cook-photo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-block-start: 10px;
+}
+
+.cook-photo-view {
+  flex: none;
+  border-radius: 12px;
+}
+
+.cook-photo-remove.danger-button {
+  min-height: var(--app-tap);
+  padding-inline: 12px;
+  font-size: 0.9375rem;
+}
+
+.cook-quiet-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-start: 10px;
+}
+
+.cook-photo-button.quiet-button {
+  justify-content: flex-start;
+  padding: 0 16px;
+  border-radius: var(--app-radius-pill);
+  font-size: 0.9375rem;
+}
+
+.cook-source-line {
+  display: block;
+  margin: 8px 0 0;
+  overflow: hidden;
+  color: var(--app-ink-soft);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+a.cook-source-line {
+  text-decoration: underline;
+  text-decoration-color: var(--app-hairline);
+  text-underline-offset: 3px;
+}
+
+.cook-verdicts {
+  margin-block-start: 8px;
+}
+
+.cook-next-time {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 48px;
+  margin-block-start: 10px;
+  padding: 13px 14px;
+  border-radius: var(--app-radius-control);
+  background: var(--app-ground);
+  box-sizing: border-box;
+  cursor: text;
+}
+
+.cook-next-time .magnet {
+  margin-block-start: 3px;
+}
+
+.cook-next-time-field {
+  flex: 1;
+  min-width: 0;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+
+.cook-next-time-field.next-time-text {
+  font-family: var(--app-note-font);
+  font-weight: 500;
+}
+
+.cook-moment:has(> .cook-method-field:focus-visible),
+.cook-next-time:focus-within {
+  outline: 2px solid var(--app-green);
+  outline-offset: 2px;
+}

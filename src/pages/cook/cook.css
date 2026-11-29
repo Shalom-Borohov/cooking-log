@@ -1,0 +1,115 @@
+.cook-saved-mark {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  min-height: var(--app-tap);
+  padding-inline-end: var(--app-gutter);
+  color: var(--app-ink-soft);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+.cook-page {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cook-page > .panel {
+  margin-inline: var(--app-gutter);
+}
+
+.cook-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: var(--app-tap);
+  padding-inline: var(--app-gutter);
+}
+
+.cook-title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.cook-date {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-height: var(--app-tap);
+  transition: opacity var(--app-press-duration) var(--app-ease-out);
+}
+
+.cook-date:active {
+  opacity: var(--app-pressed-opacity);
+}
+
+.cook-date-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding-inline: 14px 12px;
+  border: 1px solid var(--app-hairline);
+  border-radius: var(--app-radius-pill);
+  background: var(--app-card);
+  box-sizing: border-box;
+  color: var(--app-ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.cook-date-pill svg {
+  color: var(--app-ink-soft);
+  rotate: -90deg;
+}
+
+.cook-date-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.cook-date:focus-within .cook-date-pill {
+  outline: 2px solid var(--app-green);
+  outline-offset: 2px;
+}
+
+.cook-last-note {
+  padding: 12px 16px;
+}
+
+.cook-last-note-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--app-green);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 18px;
+}
+
+.cook-last-note-text {
+  margin: 6px 0 0;
+  color: var(--app-ink);
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.cook-delete-button {
+  align-self: center;
+  margin-block-start: 14px;
+}

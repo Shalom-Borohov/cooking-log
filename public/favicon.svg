@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <clipPath id="icon-shape"><rect width="1024" height="1024" rx="229"/></clipPath>
+    <linearGradient id="icon-ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a9a5f"/>
+      <stop offset="1" stop-color="#17804a"/>
+    </linearGradient>
+    <linearGradient id="pot-body-shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#eef2f0"/>
+    </linearGradient>
+    <radialGradient id="magnet-knob-shade" cx="0.38" cy="0.34" r="0.7">
+      <stop offset="0" stop-color="#17804a"/>
+      <stop offset="1" stop-color="#0f5c35"/>
+    </radialGradient>
+    <filter id="soft-drop-shadow" x="-20%" y="-20%" width="140%" height="160%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="20"/>
+      <feOffset dy="26"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.22"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g clip-path="url(#icon-shape)">
+    <rect width="1024" height="1024" fill="url(#icon-ground)"/>
+    <g filter="url(#soft-drop-shadow)">
+      <rect x="140" y="508" width="90" height="56" rx="28" fill="#e9eeec"/>
+      <rect x="794" y="508" width="90" height="56" rx="28" fill="#e9eeec"/>
+      <path d="M212 476 L812 476 L812 710 A70 70 0 0 1 742 780 L282 780 A70 70 0 0 1 212 710 Z" fill="url(#pot-body-shade)"/>
+      <rect x="196" y="456" width="632" height="22" rx="11" fill="#dfe5e2"/>
+      <path d="M204 458 Q190 458 190 444 A322 104 0 0 1 834 444 Q834 458 820 458 Z" fill="#f3f6f4"/>
+      <circle cx="512" cy="336" r="52" fill="url(#magnet-knob-shade)"/>
+      <ellipse cx="492" cy="316" rx="16" ry="11" transform="rotate(-30 492 316)" fill="#ffffff" fill-opacity="0.4"/>
+    </g>
+  </g>
+</svg>

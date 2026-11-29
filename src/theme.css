@@ -1,0 +1,268 @@
+:root {
+  --ion-font-family: 'Heebo', -apple-system, BlinkMacSystemFont, 'Arial Hebrew', sans-serif;
+  --app-note-font: 'Playpen Sans Hebrew', 'Heebo', cursive;
+
+  --app-ground: #edf0ef;
+  --app-card: #ffffff;
+  --app-ink: #16191b;
+  --app-ink-soft: #5d6367;
+  --app-hairline: #e2e6e5;
+  --app-green: #17804a;
+  --app-green-deep: #0f6238;
+  --app-green-highlight: #4cc487;
+  --app-on-green: #ffffff;
+  --app-verdict-ground: #e7f1eb;
+  --app-warning: #b3261e;
+  --app-placeholder-ground: #dfe4e2;
+  --app-shadow-card: 0 1px 2px rgba(22, 25, 27, 0.06), 0 8px 24px rgba(22, 25, 27, 0.06);
+  --app-shadow-raised: 0 4px 14px rgba(22, 25, 27, 0.1);
+  --app-shadow-floating: 0 2px 6px rgba(15, 98, 56, 0.25), 0 10px 24px rgba(15, 98, 56, 0.22);
+  --app-shadow-magnet: 0 2px 4px rgba(15, 98, 56, 0.35);
+  --app-disabled-opacity: 0.45;
+  --app-pressed-opacity: 0.65;
+
+  --app-press-duration: 120ms;
+  --app-state-duration: 200ms;
+  --app-move-duration: 240ms;
+  --app-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --app-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --app-ease-colour: ease;
+
+  --app-gutter: 16px;
+  --app-radius-row: 14px;
+  --app-radius-card: 18px;
+  --app-radius-note: 22px;
+  --app-radius-control: 14px;
+  --app-radius-pill: 999px;
+  --app-row-height: 60px;
+  --app-stack-gap: 12px;
+  --app-photo-tile: 52px;
+  --app-tap: 44px;
+  --app-back-label-max: 55vw;
+  --app-main-button-height: 50px;
+  --app-update-bar-clearance: 0px;
+  --app-floating-clearance: calc(var(--app-main-button-height) + 32px + env(safe-area-inset-bottom));
+
+  --ion-color-primary: #17804a;
+  --ion-color-primary-rgb: 23, 128, 74;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #146f41;
+  --ion-color-primary-tint: #2e8d5c;
+  --ion-color-danger: #b3261e;
+  --ion-color-danger-rgb: 179, 38, 30;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #9e211a;
+  --ion-color-danger-tint: #bb3c35;
+
+  --ion-background-color: #edf0ef;
+  --ion-background-color-rgb: 237, 240, 239;
+  --ion-text-color: #16191b;
+  --ion-text-color-rgb: 22, 25, 27;
+  --ion-toolbar-background: var(--app-ground);
+  --ion-toolbar-color: var(--app-ink);
+  --ion-toolbar-border-color: transparent;
+  --ion-item-background: var(--app-card);
+  --ion-overlay-background-color: #ffffff;
+  --ion-backdrop-color: #16191b;
+}
+
+body {
+  background: var(--app-ground);
+  color: var(--app-ink);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+input,
+textarea {
+  -webkit-user-select: text;
+  user-select: text;
+  caret-color: var(--app-green);
+}
+
+button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+}
+
+button,
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: opacity var(--app-press-duration) var(--app-ease-out);
+}
+
+button:active:not(:disabled),
+a:active {
+  opacity: var(--app-pressed-opacity);
+}
+
+::selection {
+  background: var(--app-verdict-ground);
+  color: var(--app-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--app-green);
+  outline-offset: 2px;
+}
+
+ion-content::part(scroll) {
+  scrollbar-width: none;
+}
+
+ion-back-button {
+  --color: var(--app-ink-soft);
+}
+
+ion-back-button::part(text) {
+  max-inline-size: var(--app-back-label-max);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+ion-modal {
+  --background: var(--app-ground);
+}
+
+.page-body {
+  min-height: 100%;
+  padding: env(safe-area-inset-top) 0 calc(var(--app-update-bar-clearance) + env(safe-area-inset-bottom) + 24px);
+  box-sizing: border-box;
+}
+
+.page-body.has-floating-button {
+  padding-bottom: calc(var(--app-update-bar-clearance) + var(--app-floating-clearance));
+}
+
+.page-title {
+  margin: 0;
+  padding: 4px var(--app-gutter) 0;
+  font-size: 2.125rem;
+  font-weight: 800;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.page-meta {
+  margin: 4px var(--app-gutter) 0;
+  color: var(--app-ink-soft);
+  font-size: 0.875rem;
+}
+
+.panel {
+  border-radius: var(--app-radius-card);
+  background: var(--app-card);
+  box-shadow: var(--app-shadow-card);
+}
+
+.quiet-text {
+  color: var(--app-ink-soft);
+  font-size: 0.8125rem;
+}
+
+.next-time-text {
+  font-family: var(--app-note-font);
+  font-weight: 500;
+}
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--app-main-button-height);
+  padding: 0 22px;
+  border-radius: var(--app-radius-pill);
+  background: var(--app-green);
+  color: var(--app-on-green);
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.primary-button:disabled {
+  opacity: var(--app-disabled-opacity);
+}
+
+.floating-button {
+  position: fixed;
+  inset-inline: var(--app-gutter);
+  inset-block-end: calc(16px + env(safe-area-inset-bottom));
+  z-index: 10;
+  box-shadow: var(--app-shadow-floating);
+  translate: 0 calc(-1 * var(--app-update-bar-clearance));
+  transition:
+    opacity var(--app-press-duration) var(--app-ease-out),
+    translate var(--app-move-duration) var(--app-ease-drawer);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-button {
+    transition: opacity var(--app-press-duration) var(--app-ease-out);
+  }
+}
+
+.quiet-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--app-tap);
+  padding: 0 16px;
+  border-radius: var(--app-radius-pill);
+  background: var(--app-ground);
+  color: var(--app-ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.danger-button {
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: var(--app-radius-control);
+  color: var(--app-warning);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.round-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--app-tap);
+  height: var(--app-tap);
+  border-radius: 50%;
+  color: var(--app-ink-soft);
+}
+
+.empty-note {
+  margin: 0;
+  padding: 32px var(--app-gutter);
+  color: var(--app-ink-soft);
+  line-height: 1.45;
+  text-align: center;
+}
+
+.photo-tile {
+  display: block;
+  width: var(--app-photo-tile);
+  height: var(--app-photo-tile);
+  border-radius: 12px;
+  background: var(--app-placeholder-ground);
+  object-fit: cover;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

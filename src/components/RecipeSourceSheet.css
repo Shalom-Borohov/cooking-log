@@ -1,0 +1,21 @@
+.recipe-source {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-stack-gap);
+}
+
+.recipe-source-link {
+  align-self: flex-start;
+  background: var(--app-card);
+  color: var(--app-green);
+}
+
+.recipe-source-photo {
+  display: flex;
+  align-items: center;
+  gap: var(--app-stack-gap);
+}
+
+.recipe-source-thumbnail {
+  border-radius: 12px;
+}
