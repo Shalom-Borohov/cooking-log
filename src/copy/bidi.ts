@@ -1,5 +1,5 @@
-const FIRST_STRONG_ISOLATE = String.fromCodePoint(0x2068)
+const RIGHT_TO_LEFT_ISOLATE = String.fromCodePoint(0x2067)
 
 const POP_DIRECTIONAL_ISOLATE = String.fromCodePoint(0x2069)
 
-export const isolate = (name: string) => `${FIRST_STRONG_ISOLATE}${name}${POP_DIRECTIONAL_ISOLATE}`
+export const isolate = (name: string) => `${RIGHT_TO_LEFT_ISOLATE}${name}${POP_DIRECTIONAL_ISOLATE}`
