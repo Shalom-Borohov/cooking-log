@@ -1,0 +1,14 @@
+.photo-button {
+  position: relative;
+  cursor: pointer;
+  transition: opacity var(--app-press-duration) var(--app-ease-out);
+}
+
+.photo-button:active {
+  opacity: var(--app-pressed-opacity);
+}
+
+.photo-button:has(:focus-visible) {
+  outline: 2px solid var(--app-green);
+  outline-offset: 2px;
+}

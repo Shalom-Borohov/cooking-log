@@ -4,9 +4,17 @@
   gap: var(--app-stack-gap);
 }
 
-.recipe-source-link {
-  align-self: flex-start;
+.recipe-source-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.recipe-source-buttons .quiet-button {
   background: var(--app-card);
+}
+
+.recipe-source-link {
   color: var(--app-green);
 }
 

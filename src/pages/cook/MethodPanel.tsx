@@ -2,7 +2,7 @@ import { useId } from 'react'
 import { useAutosave } from '../../components/useAutosave'
 import { COMMON_COPY } from '../../copy/common'
 import type { Cook, Dish } from '../../domain/types'
-import { CookPhotoView, PhotoButton } from './CookPhoto'
+import { CookPhotoButton, CookPhotoView } from './CookPhoto'
 import { COOK_COPY } from './copy'
 import { RecipeSourceButton, RecipeSourceLine } from './RecipeSource'
 import type { SaveCook } from './useCookSave'
@@ -37,7 +37,7 @@ export function MethodPanel({ dish, cook, save, onSaved }: MethodPanelProps) {
       />
       {cook.photoId && <CookPhotoView cookId={cook.id} photoId={cook.photoId} name={dish.name} onSaved={onSaved} />}
       <div className="cook-quiet-buttons">
-        <PhotoButton cookId={cook.id} hasPhoto={cook.photoId !== undefined} onSaved={onSaved} />
+        <CookPhotoButton cookId={cook.id} hasPhoto={cook.photoId !== undefined} onSaved={onSaved} />
         <RecipeSourceButton dish={dish} />
       </div>
       {dish.sourceText && <RecipeSourceLine sourceText={dish.sourceText} />}
