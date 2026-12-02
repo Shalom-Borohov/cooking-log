@@ -107,15 +107,6 @@ export const ChevronIcon = () => (
   </SolidIcon>
 )
 
-export const LibraryIcon = () => (
-  <SolidIcon size={ACTION_ICON_SIZE}>
-    <path
-      fillRule="evenodd"
-      d="M6 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zm0 2a1 1 0 0 0-1 1v9.6l3.6-3.4a1.4 1.4 0 0 1 1.9 0l2.3 2.1 2.4-2.2a1.4 1.4 0 0 1 1.9 0l1.9 1.8V6a1 1 0 0 0-1-1zm3.5 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"
-    />
-  </SolidIcon>
-)
-
 export const ShareIcon = () => (
   <SolidIcon size={ACTION_ICON_SIZE}>
     <path d="M12 2.6a1 1 0 0 1 .7.3l3.5 3.5a1 1 0 0 1-1.4 1.4L13 6v8a1 1 0 1 1-2 0V6L9.2 7.8a1 1 0 0 1-1.4-1.4l3.5-3.5a1 1 0 0 1 .7-.3zM6 10h2a1 1 0 1 1 0 2H7v7h10v-7h-1a1 1 0 1 1 0-2h2a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z" />

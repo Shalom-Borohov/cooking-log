@@ -6,7 +6,7 @@ import type { Dish } from '../domain/types'
 import { webAddressOf } from '../domain/webAddress'
 import { LinkIcon } from './icons'
 import { NoteField } from './NoteField'
-import { PhotoInputs } from './PhotoInputs'
+import { PhotoButton } from './PhotoButton'
 import './RecipeSourceSheet.css'
 import { SheetHeader } from './SheetHeader'
 import { SheetModal } from './SheetModal'
@@ -40,8 +40,8 @@ function RecipeSourceForm({ dish }: { dish: Dish }) {
 
   function askToRemovePhoto() {
     confirmDelete({
-      header: COMMON_COPY.removePhotoQuestion,
-      message: COMMON_COPY.removePhotoMessage,
+      header: COMMON_COPY.deletePhotoQuestion,
+      message: COMMON_COPY.deletePhotoMessage,
       remove: () => removeSourcePhoto(dish.id),
     })
   }
@@ -55,24 +55,25 @@ function RecipeSourceForm({ dish }: { dish: Dish }) {
         onChange={(event) => write(event.target.value)}
         onBlur={flush}
       />
-      {address && (
-        <a className="quiet-button recipe-source-link" href={address} target="_blank" rel="noopener noreferrer">
-          <LinkIcon />
-          {COMMON_COPY.openLink}
-        </a>
-      )}
-      {dish.sourcePhotoId ? (
+      {dish.sourcePhotoId && (
         <div className="recipe-source-photo">
           <ViewablePhoto photoId={dish.sourcePhotoId} name={dish.name} className="recipe-source-thumbnail">
             <Thumbnail photoId={dish.sourcePhotoId} alt={DECORATIVE_IMAGE} className="photo-tile" />
           </ViewablePhoto>
           <button type="button" className="danger-button" onClick={askToRemovePhoto}>
-            {COMMON_COPY.removePhoto}
+            {COMMON_COPY.deletePhoto}
           </button>
         </div>
-      ) : (
-        <PhotoInputs cameraLabel={COMMON_COPY.takePhoto} libraryLabel={COMMON_COPY.choosePhoto} onPick={pickPhoto} />
       )}
+      <div className="recipe-source-buttons">
+        <PhotoButton hasPhoto={dish.sourcePhotoId !== undefined} onPick={pickPhoto} />
+        {address && (
+          <a className="quiet-button recipe-source-link" href={address} target="_blank" rel="noopener noreferrer">
+            <LinkIcon />
+            {COMMON_COPY.openLink}
+          </a>
+        )}
+      </div>
     </div>
   )
 }

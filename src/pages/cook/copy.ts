@@ -5,7 +5,6 @@ export const COOK_COPY = {
   methodPlaceholder: 'מה עשיתי הפעם?',
   nextTimePlaceholder: 'מה לשנות בפעם הבאה?',
   lastNote: 'ההערה מהפעם הקודמת',
-  replacePhoto: 'החלפת התמונה',
   deleteCook: 'מחיקת הבישול',
   deleteMessage: 'הבישול יימחק מהטלפון.',
   deleteWithPhotoMessage: 'הבישול והתמונה שלו יימחקו מהטלפון.',

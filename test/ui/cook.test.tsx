@@ -152,9 +152,9 @@ describe('a cook page', () => {
 
     const asked = alertShown()
 
-    fireEvent.click(screen.getByRole('button', { name: 'הסרת התמונה' }))
+    fireEvent.click(screen.getByRole('button', { name: 'מחיקת התמונה' }))
     await asked
-    expect(alertHeader()).toBe('להסיר את התמונה?')
+    expect(alertHeader()).toBe('למחוק את התמונה?')
     clickAlertButton('מחיקה')
 
     await waitFor(async () => expect((await storedCook(cookId))?.photoId).toBeUndefined())
