@@ -7,10 +7,12 @@ import './picker.css'
 
 type DishPickerProps = {
   isOpen: boolean
+  startingQuery: string
+  onCookStarted: () => void
   onClose: () => void
 }
 
-export function DishPicker({ isOpen, onClose }: DishPickerProps) {
+export function DishPicker({ isOpen, startingQuery, onCookStarted, onClose }: DishPickerProps) {
   const records = useRecords()
   const searchInput = useRef<HTMLInputElement>(null)
   const [isBodyShown, setBodyShown] = useState(false)
@@ -32,7 +34,14 @@ export function DishPicker({ isOpen, onClose }: DishPickerProps) {
       }}
     >
       {isBodyShown && records && (
-        <PickerBody records={records} isPresented={isPresented} searchInput={searchInput} onClose={onClose} />
+        <PickerBody
+          records={records}
+          startingQuery={startingQuery}
+          isPresented={isPresented}
+          searchInput={searchInput}
+          onCookStarted={onCookStarted}
+          onClose={onClose}
+        />
       )}
     </SheetModal>
   )
