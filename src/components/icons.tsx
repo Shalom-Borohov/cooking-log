@@ -10,7 +10,7 @@ const VIEW_BOX = '0 0 24 24'
 
 const CHEVRON_VIEW_BOX = '0 0 12 20'
 
-const SEARCH_ICON_SIZE = 18
+const SEARCH_FIELD_ICON_SIZE = 18
 
 const REMOVE_ICON_SIZE = 16
 
@@ -63,8 +63,17 @@ export const SettingsIcon = () => (
 )
 
 export const SearchIcon = () => (
-  <SolidIcon size={SEARCH_ICON_SIZE}>
+  <SolidIcon size={SEARCH_FIELD_ICON_SIZE}>
     <path d="M10.5 3a7.5 7.5 0 0 1 6 12l4.3 4.3-1.5 1.5-4.3-4.3A7.5 7.5 0 1 1 10.5 3zm0 2.2a5.3 5.3 0 1 0 0 10.6 5.3 5.3 0 0 0 0-10.6z" />
+  </SolidIcon>
+)
+
+export const ClearIcon = () => (
+  <SolidIcon size={SEARCH_FIELD_ICON_SIZE}>
+    <path
+      fillRule="evenodd"
+      d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zM8.8 7.75 12 10.95l3.2-3.2a.75.75 0 0 1 1.05 1.05L13.05 12l3.2 3.2a.75.75 0 0 1-1.05 1.05L12 13.05l-3.2 3.2a.75.75 0 0 1-1.05-1.05L10.95 12 7.75 8.8a.75.75 0 0 1 1.05-1.05z"
+    />
   </SolidIcon>
 )
 

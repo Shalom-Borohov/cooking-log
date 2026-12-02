@@ -7,24 +7,11 @@ import { freezeDate } from '../helpers/clock'
 import { resetDb } from '../helpers/db'
 import { focusedTextField } from '../helpers/keyboard'
 import { modalShown, shownSheetName } from '../helpers/overlays'
+import { pickerButton, pickerSearch, pickerSheet } from '../helpers/picker'
 import { currentPath, renderAt } from '../helpers/renderAt'
 import { seedDish } from '../helpers/seed'
 
 const NOVEMBER_28_NOON = new Date(2026, 10, 28, 12).getTime()
-
-function pickerSheet() {
-  const sheet = document.querySelector<HTMLElement>('ion-modal.dish-picker')
-
-  if (!sheet) {
-    throw new Error('the dish picker is not open')
-  }
-
-  return sheet
-}
-
-const pickerSearch = () => within(pickerSheet()).getByRole('searchbox', { name: 'שם התבשיל' })
-
-const pickerButton = (name: string) => within(pickerSheet()).findByRole('button', { name })
 
 async function openPicker() {
   renderAt('/')

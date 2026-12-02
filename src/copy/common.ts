@@ -17,6 +17,7 @@ export const COMMON_COPY = {
   back: 'חזרה',
   cancel: 'ביטול',
   close: 'סגירה',
+  clear: 'ניקוי',
   save: 'שמירה',
   delete: 'מחיקה',
   done: 'סיום',
