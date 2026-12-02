@@ -1,10 +1,8 @@
 .search-field {
   display: flex;
-  align-items: center;
-  gap: 10px;
+  align-items: stretch;
   min-height: 48px;
   margin: 0 var(--app-gutter);
-  padding: 0 14px;
   border-radius: var(--app-radius-control);
   background: var(--app-card);
   color: var(--app-ink-soft);
@@ -13,6 +11,23 @@
 .search-field:focus-within {
   outline: 2px solid var(--app-green);
   outline-offset: 0;
+}
+
+.search-field-label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 0 14px;
+}
+
+.search-field-label:has(+ button) {
+  padding-inline-end: 0;
+}
+
+.search-field > button {
+  align-self: center;
 }
 
 .search-field input {

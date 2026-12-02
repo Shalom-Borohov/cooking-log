@@ -2,7 +2,7 @@ import { IonContent } from '@ionic/react'
 import { type RefObject, useEffect, useMemo, useState } from 'react'
 import { PlusIcon } from '../../components/icons'
 import { handKeyboardTo } from '../../components/keyboardHold'
-import { SearchField } from '../../components/SearchField'
+import { EMPTY_QUERY, SearchField } from '../../components/SearchField'
 import { SheetHeader } from '../../components/SheetHeader'
 import { COMMON_COPY } from '../../copy/common'
 import { type DishSummary, homeDishes, summarizeDishes } from '../../domain/homeList'
@@ -13,19 +13,29 @@ import { usePickDish } from './usePickDish'
 
 type PickerBodyProps = {
   records: Records
+  startingQuery: string
   isPresented: boolean
   searchInput: RefObject<HTMLInputElement | null>
+  onCookStarted: () => void
   onClose: () => void
 }
-
-const EMPTY_QUERY = ''
 
 const exactNameFirst = (matching: DishSummary[], isTypedName: (summary: DishSummary) => boolean) =>
   matching.toSorted((first, second) => Number(isTypedName(second)) - Number(isTypedName(first)))
 
-export function PickerBody({ records, isPresented, searchInput, onClose }: PickerBodyProps) {
-  const [query, setQuery] = useState(EMPTY_QUERY)
-  const { pick, create } = usePickDish(onClose)
+export function PickerBody({
+  records,
+  startingQuery,
+  isPresented,
+  searchInput,
+  onCookStarted,
+  onClose,
+}: PickerBodyProps) {
+  const [query, setQuery] = useState(startingQuery)
+  const { pick, create } = usePickDish(() => {
+    onCookStarted()
+    onClose()
+  })
   const summaries = useMemo(() => summarizeDishes(records), [records])
   const typedName = query.trim()
   const isTypedName = ({ dish }: DishSummary) => isSameName(dish.name, typedName)

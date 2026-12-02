@@ -1,5 +1,5 @@
 import { useIonRouter } from '@ionic/react'
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { SearchField } from '../../components/SearchField'
 import { useToday } from '../../components/useToday'
 import { COMMON_COPY } from '../../copy/common'
@@ -9,7 +9,11 @@ import { dishPath } from '../../navigation/paths'
 import { HOME_COPY } from './copy'
 import { DishRow } from './DishRow'
 
-const EMPTY_QUERY = ''
+type HomeListProps = {
+  records: Records
+  query: string
+  onQueryChange: (query: string) => void
+}
 
 function MatchingDishes({ shown }: { shown: DishSummary[] }) {
   const router = useIonRouter()
@@ -33,8 +37,7 @@ function MatchingDishes({ shown }: { shown: DishSummary[] }) {
   )
 }
 
-export function HomeList({ records }: { records: Records }) {
-  const [query, setQuery] = useState(EMPTY_QUERY)
+export function HomeList({ records, query, onQueryChange }: HomeListProps) {
   const summaries = useMemo(() => summarizeDishes(records), [records])
   const hasDishes = summaries.length > 0
 
@@ -47,7 +50,7 @@ export function HomeList({ records }: { records: Records }) {
       {hasDishes ? (
         <>
           <div className="home-search">
-            <SearchField query={query} placeholder={HOME_COPY.searchPlaceholder} onQueryChange={setQuery} />
+            <SearchField query={query} placeholder={HOME_COPY.searchPlaceholder} onQueryChange={onQueryChange} />
           </div>
           <MatchingDishes shown={homeDishes(summaries, query)} />
         </>
