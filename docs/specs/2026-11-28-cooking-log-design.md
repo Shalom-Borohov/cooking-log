@@ -72,3 +72,7 @@ Items marked **(assumed)** were settled without asking the owner and can be stru
 47. **Empty states:** a dish with no cooks has no count line under its name (17), and on home shows "עוד אין בישולים" and sorts by the day it was created; home with no dishes shows only the title, an invitation and the button. The cook's method field has the placeholder "מה עשיתי הפעם?". (assumed, extends 17, 19 and 24)
 48. **Restore reads only the backup's own files** (data.json and the photos it names), refuses a file over a size cap, and checks everything before the confirm. (assumed, extends 34)
 49. **Known risk: all the owner's apps share one web origin** (shalom-borohov.github.io), so a script bug in any of them could read this app's stored dishes and photos. Kept as it is for now, like the other apps; a fix for all apps (a subdomain each, or a content-security policy) is its own task. Decided by the owner on 2026-11-28.
+
+### Added 2026-12-02
+
+50. **Known risk: CVE-2026-139998 in react-router 6.30.6 is ignored by the Trivy scan until 2027-03-02** (`.trivyignore`). It is a slow-down that a crafted URL can trigger when routes are matched. The fix is only in react-router 7.18.3 and 8.3.1, and `@ionic/react-router` 9.0.14 (the latest) supports only react-router below 7. Why: the app has four fixed routes and its URL comes from the owner's own phone, so a crafted path can only slow the owner's own app. When the ignore expires the scan fails again, and the router is checked for an upgrade then. Decided by the owner on 2026-12-02.
