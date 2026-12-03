@@ -1,7 +1,7 @@
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { resetDb } from '../helpers/db'
-import { modalDismissed, shownSheetName } from '../helpers/overlays'
+import { modalDismissed, modalShown, shownSheetName } from '../helpers/overlays'
 import { renderAt } from '../helpers/renderAt'
 
 const ISSUES_URL = 'https://github.com/Shalom-Borohov/cooking-log/issues/new'
@@ -14,8 +14,11 @@ const openInGitHub = () => screen.getByRole('button', OPEN_IN_GITHUB)
 
 async function openReport() {
   renderAt('/settings')
+
+  const shown = modalShown()
+
   fireEvent.click(await screen.findByRole('button', { name: 'דיווח על באג / הצעה' }))
-  await screen.findByRole('button', OPEN_IN_GITHUB)
+  await shown
 }
 
 function describeReport(text: string) {
