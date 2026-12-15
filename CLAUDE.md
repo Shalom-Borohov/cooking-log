@@ -16,7 +16,7 @@
 
 - `docs/specs/2026-11-28-cooking-log-design.md`: numbered decisions. Add new behaviour there as a new numbered decision.
 - `PRODUCT.md`: product principles.
-- `.impeccable/surfaces/src-app-tsx.md` and the chosen sketches in `.impeccable/mocks/decision/` (`look-fridge.html`, `home-list.html`, `add-moments.html`, `icon-pot.html`): the visual system ("Fridge note"). Screens are checked at 375×647, the owner's iPhone SE as a Home Screen app.
+- The visual system is "Fridge note". Screens are checked at 375×647, the owner's iPhone SE as a Home Screen app.
 
 ## Architecture
 
